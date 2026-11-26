@@ -1,9 +1,9 @@
 # Informe interno — Falla por falso contacto, galpón 11
-**Proyecto:** Palmilla 3 · **Cliente final:** Pollo Cibao · **Venta:** ACS · **Instalación:** Yerson Morales
-**Suministro Tecnodom (Ricardo):** variadores LS, reactores TCI, diseño de solución y programación
+**Proyecto:** Palmilla 3 · **Cliente final:** Pollo Cibao · **Venta:** ACS · **Instalación:** Yerson Morales  
+**Suministro Tecnodom (Ricardo):** variadores LS, reactores TCI, diseño de solución y programación  
 **Estado:** BORRADOR INTERNO — no presentar al cliente · Última actualización: 25 nov 2026
 
-> Documento de trabajo entre Ricardo y Claude. Separa **hechos confirmados**, **observaciones de la evidencia** e **hipótesis**. Nada de aquí se envía a terceros sin revisión legal/aseguradora de ACS.
+> Documento de trabajo interno y confidencial. Separa **hechos confirmados**, **observaciones de la evidencia** e **hipótesis**. Nada de aquí se envía a terceros sin revisión legal/aseguradora de ACS.
 
 ---
 
@@ -58,6 +58,7 @@ Tomada al final de la tarde (~6:20–6:35 pm), **con los extractores en operaci�
 | 11 | ~88.4–89.7 (valores estimados "~") | Bobinas | Posterior a la reparación |
 
 Notas:
+
 - Las bobinas a 85–96 °C en superficie (≈55–60 °C sobre el aire del tablero) pueden estar dentro de lo admisible para el aislamiento del TCI, pero **la regleta está montada encima de esa fuente de calor**: el plástico se relaja y el borne pierde presión de apriete con los ciclos térmicos.
 - Con ε = 0.95 la cámara **subestima** la temperatura de tornillos y terminales metálicos brillantes.
 - Las imágenes son de ángulos distintos y no hay corriente medida por fase: no permiten aún una comparación ΔT entre fases con criterio NETA (ver `conocimiento/termografia.md`).
@@ -66,6 +67,7 @@ Notas:
 **Causa directa (alta probabilidad):** falso contacto en el borne de entrada del reactor, galpón 11 → resistencia de contacto creciente → calentamiento progresivo → fusión del borne y del conductor → pérdida de fase.
 
 **Factores contribuyentes:**
+
 1. **Apriete insuficiente o perdido.** Yerson encontró conexiones flojas en otros tableros después del evento. Sea por apriete inicial o por relajación, **no hubo un retorque programado** a las pocas semanas de operación.
 2. **Terminal tipo puntera en conductor grueso** dentro de un borne de tornillo: poca área de contacto y sensible a la relajación. Verificar qué especifica TCI para ese calibre (terminal, torque).
 3. **Calor de las bobinas** transmitido a la regleta (fluencia del plástico).
@@ -74,6 +76,7 @@ Notas:
 6. **Calidad de energía.** Si los "eventos" del transformador fueron desbalances o pérdidas de fase, las fases restantes cargan más corriente y se calientan. El sobrevoltaje por sí solo afecta poco al reactor (está en serie y responde a la corriente).
 
 **Sobre la mortandad (fuera de lo eléctrico):**
+
 - Falla a las 10:00 am de un sábado: normalmente hay personal. ¿Cuánto tardó la detección?
 - Pollo en etapa final: el más sensible al estrés por calor.
 - ¿Había alarmas (falta de energía, alta temperatura), cortinas de emergencia y respaldo de ventilación? ¿Funcionaron?
