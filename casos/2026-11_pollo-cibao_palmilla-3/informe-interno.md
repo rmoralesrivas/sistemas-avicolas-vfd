@@ -110,3 +110,24 @@ Notas:
 5. Nueva termografía a plena carga, con la misma geometría en todos los galpones, y medición de corriente por fase.
 6. Conservar las piezas dañadas y documentar quién las tiene.
 7. ACS: avisar a su aseguradora y consultar a un abogado antes de comunicar algo por escrito al cliente.
+
+---
+
+## 9. Actualización — 26 a 30 nov 2026
+**Equipos identificados (fotos F16–F19):**
+- Reactor **TCI KDRF28H** (208/240 V, **75 A máx.**, High Z), código de etiqueta **25134**.
+- Regleta **Curtis Serie 71000**: 86 A UL, calibre máx. ~2 AWG (1 AWG solo de 7/19 hilos), entrada .306"; torque 35 lb-in para 1–4 AWG.
+- Conductor **RV-K de 35 mm²** (clase 5, hilo fino).
+
+**Hallazgos:**
+- **Galpón 10, L3 (entrada al reactor):** 96.5 °C en el cable con corrientes similares en las tres fases → resistencia localizada (conexión, hilos rotos o empalme bajo la cinta). Por encima del límite del RV-K (90 °C en el conductor).
+- **35 mm² no cabe bien en la Curtis 71000:** una puntera correcta de 35 mm² no entra → probable puntera reducida o aplastada → área de contacto real menor. El cable grueso además hace palanca sobre el borne.
+- **Carga:** 14 × 2 HP + 4 × ½ HP + 1 HP + 2 × ¾ HP (1φ); máximo medido ~75 A por fase = 100 % del máximo del KDRF28H. Dentro de la especificación, pero sin margen.
+- **Breaker de 175 A:** protege al cable de 35 mm², no al reactor (75 A) ni a la regleta (86 A).
+- **Palmilla 4 (mismo diseño, 2+ años, lote 24151):** sin vibración, bobinas más frías, barniz uniforme → **hipótesis de lote defectuoso** (Yerson). Alternativa: diferencias de alimentación o de carga. Ver `../pollo-cibao_palmilla-4/`.
+
+**Documentos generados (Claude Docs):**
+- Informe técnico ACS → cliente: https://claude.ai/artifact/DiUNKCHoizsLcNNHsopoSs
+- Technical Inquiry → TCI (Xmarts Dominicana): https://claude.ai/artifact/GTMDKzMznm8cTy3eGy5jrP
+
+**Siguiente paso:** medición comparativa P3/P4 (corriente, caída por bobina, temperatura) y registro de calidad de energía.

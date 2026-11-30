@@ -7,7 +7,9 @@
 - [ ] Señal de falla del variador y de pérdida de fase hacia el controlador de clima o un sistema de alarma
 
 ## Potencia
-- [ ] Reactor dimensionado por la corriente real, con margen por temperatura del tablero
+- [ ] Reactor dimensionado por la corriente real **al ~80 % de su máximo**; considerar dos reactores por galpón
+- [ ] Breaker coordinado con el elemento más débil (reactor, regleta, conductor)
+- [ ] Calibre del conductor **dentro del rango de la regleta**; si no, tramo de transición o reactor con terminal de ojo
 - [ ] Terminales compatibles con el calibre del conductor según el fabricante (evitar puntera en conductor grueso si el borne no la admite)
 - [ ] Regletas y bornes fuera de fuentes de calor
 - [ ] Protección por falla/desbalance de fase en el tablero general
