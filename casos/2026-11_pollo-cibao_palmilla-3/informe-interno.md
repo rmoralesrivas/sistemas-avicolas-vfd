@@ -122,7 +122,7 @@ Notas:
 **Hallazgos:**
 - **Galpón 10, L3 (entrada al reactor):** 96.5 °C en el cable con corrientes similares en las tres fases → resistencia localizada (conexión, hilos rotos o empalme bajo la cinta). Por encima del límite del RV-K (90 °C en el conductor).
 - **35 mm² no cabe bien en la Curtis 71000:** una puntera correcta de 35 mm² no entra → probable puntera reducida o aplastada → área de contacto real menor. El cable grueso además hace palanca sobre el borne.
-- **Carga:** 14 × 2 HP + 4 × ½ HP + 1 HP + 2 × ¾ HP (1φ); máximo medido ~75 A por fase = 100 % del máximo del KDRF28H. Dentro de la especificación, pero sin margen.
+- **Carga:** 14 × 2 HP + 4 × ½ HP + 1 HP + 2 × ¾ HP (1φ); máximo medido 72 A por fase (confirmado por Yerson) = 96 % del máximo del KDRF28H; los motores de comedero no pasan de 0.4 A. Dentro de la especificación, pero sin margen.
 - **Breaker de 175 A:** protege al cable de 35 mm², no al reactor (75 A) ni a la regleta (86 A).
 - **Palmilla 4 (mismo diseño, 2+ años, lote 24151):** sin vibración, bobinas más frías, barniz uniforme → **hipótesis de lote defectuoso** (Yerson). Alternativa: diferencias de alimentación o de carga. Ver `../pollo-cibao_palmilla-4/`.
 
