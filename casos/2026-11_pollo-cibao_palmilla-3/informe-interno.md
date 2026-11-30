@@ -131,3 +131,5 @@ Notas:
 - Technical Inquiry → TCI (Xmarts Dominicana): https://claude.ai/artifact/GTMDKzMznm8cTy3eGy5jrP
 
 **Siguiente paso:** medición comparativa P3/P4 (corriente, caída por bobina, temperatura) y registro de calidad de energía.
+
+**30 nov 2026:** consulta técnica enviada a Tech-support@Transcoil.com con copia a Xavier Riveroll (TCI), por recomendación de Xavier. PDF: `TCI_Technical_Inquiry_KDRF28H_Lot25134.pdf`. Pendiente: respuesta de TCI.
