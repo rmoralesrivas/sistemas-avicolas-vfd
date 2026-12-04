@@ -133,3 +133,5 @@ Notas:
 **Siguiente paso:** medición comparativa P3/P4 (corriente, caída por bobina, temperatura) y registro de calidad de energía.
 
 **30 nov 2026:** consulta técnica enviada a Tech-support@Transcoil.com con copia a Xavier Riveroll (TCI), por recomendación de Xavier. PDF: `TCI_Technical_Inquiry_KDRF28H_Lot25134.pdf`. Pendiente: respuesta de TCI.
+
+**4 dic 2026:** recordatorio a TCI en el mismo hilo, sin respuesta hasta ese momento. Corrección enviada: son **12 naves / 12 reactores KDRF28H del lote 25134** (no 11); la corriente máxima de **72 A por fase** se confirma. Se informó a TCI que los reactores siguen en servicio, vigilados y **sin modificaciones hasta su evaluación** (se conservan tal como se encontraron, para no comprometer una posible garantía). No abrir, ajustar ni cambiar reactores sin avisar a TCI; el reapriete y la limpieza de las conexiones de los cables sí se permiten.
