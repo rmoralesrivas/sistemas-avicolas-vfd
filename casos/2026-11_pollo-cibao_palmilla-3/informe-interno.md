@@ -151,3 +151,5 @@ De tech-support@transcoil.com, con copia a Xavier Riveroll y Samuel Kirchner (Al
 - Regleta de repuesto: **TCI P/N 19324**. Ofrecen revisar el registro de calidad de energía del tablero general.
 
 **Prueba de reactancia en campo:** X = 2π·60·226 µH ≈ 0.085 Ω. A 72 A, la caída esperada por bobina es ≈ 6.1 V (5.5–6.7 V con ±10 %). Medir A1–A2, B1–B2 y C1–C2 con carga y comparar el Núcleo 3 con el Núcleo 4.
+
+**Informe final enviado al cliente:** `informes-terceros/2026-11-30_Informe_ACS_final_enviado_Lucas.pdf` (Lucas, 30 nov). Es en esencia el texto de Yerson, con formato nuevo y pocos cambios de redacción; no incorpora los cambios del consolidado del 1 dic. Dice 61 A medidos (Figura 6: 61.1 / 60.6 A), mientras que a TCI se le informaron 72 A.
