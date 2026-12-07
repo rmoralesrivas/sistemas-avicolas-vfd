@@ -137,3 +137,17 @@ Notas:
 **4 dic 2026:** recordatorio a TCI en el mismo hilo, sin respuesta hasta ese momento. Corrección enviada: son **12 naves / 12 reactores KDRF28H del lote 25134** (no 11); la corriente máxima de **72 A por fase** se confirma. Se informó a TCI que los reactores siguen en servicio, vigilados y **sin modificaciones hasta su evaluación** (se conservan tal como se encontraron, para no comprometer una posible garantía). No abrir, ajustar ni cambiar reactores sin avisar a TCI; el reapriete y la limpieza de las conexiones de los cables sí se permiten.
 
 **4 dic 2026 (tarde):** Xavier Riveroll informa que habló con soporte técnico de TCI; responderán a más tardar el lunes 7 dic a mediodía.
+
+## 10. Respuesta de TCI — 7 dic 2026 (Ticket #26320)
+De tech-support@transcoil.com, con copia a Xavier Riveroll y Samuel Kirchner (Allient).
+- KDRF28H: aislamiento **Clase N (200 °C absolutos)**, ambiente 40 °C. A 72 A opera "muy cerca de su corriente nominal"; 93.9 °C de superficie "no es preocupante" y no se considera sobrecalentamiento.
+- La vibración y el zumbido son normales en reactores (como en transformadores).
+- Los códigos de etiqueta (25134 / 24151) son la **fecha de fabricación**.
+- Inductancia con **tolerancia de ±10 %**. Plano 107515-3DG: **226 µH**, 74.8 A motor / 75 A máx., 151 W de pérdidas.
+- No conocen problemas con el KDRF28H.
+- Prueba de campo: guía "ReactorDCInsulationResistanceTest" (adjunta en su correo).
+- Ofrecen RMA para probar una unidad, aclarando que 93.9 °C es normal.
+- Pregunta 6 (terminación con conductor de hilo fino): solo remiten al plano; el plano no tiene notas sobre punteras ni hilo fino.
+- Regleta de repuesto: **TCI P/N 19324**. Ofrecen revisar el registro de calidad de energía del tablero general.
+
+**Prueba de reactancia en campo:** X = 2π·60·226 µH ≈ 0.085 Ω. A 72 A, la caída esperada por bobina es ≈ 6.1 V (5.5–6.7 V con ±10 %). Medir A1–A2, B1–B2 y C1–C2 con carga y comparar el Núcleo 3 con el Núcleo 4.
