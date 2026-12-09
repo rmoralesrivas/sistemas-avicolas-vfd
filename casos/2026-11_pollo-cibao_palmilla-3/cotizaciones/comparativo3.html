@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@page { size: letter; margin: 11mm 14mm 14mm 14mm; }
+body { font-family: 'Liberation Sans Narrow','Arial Narrow',Arial,sans-serif; font-size: 9.5pt; color:#000; }
+.hdr { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #000; padding-bottom:6px; }
+.hdr img { height:44px; }
+.hdr .ref { text-align:right; font-size:9.5pt; line-height:1.35; }
+h1 { font-size:15pt; margin:10px 0 2px; letter-spacing:.2px; }
+.sub { font-size:10.5pt; margin-bottom:12px; }
+h2 { font-size:11.5pt; margin:7px 0 3px; text-transform:uppercase; border-bottom:1px solid #000; padding-bottom:2px; }
+table { width:100%; border-collapse:collapse; font-size:9.3pt; }
+th, td { border:1px solid #000; padding:2px 5px; vertical-align:top; }
+th { background:#e6e6e6; text-align:left; }
+td.n, th.n { text-align:right; white-space:nowrap; }
+td.c, th.c { text-align:center; }
+tr.tot td { font-weight:bold; background:#f2f2f2; }
+.small { font-size:9pt; }
+ol { margin:4px 0 0 18px; padding:0; font-size:9.5pt; }
+ol li { margin-bottom:3px; }
+.foot { position:fixed; bottom:0; left:0; right:0; font-size:8.5pt; border-top:1px solid #000; padding-top:3px; display:flex; justify-content:space-between; }
+body{padding-bottom:3mm} ol li{margin-bottom:1px}</style></head><body>
+
+
+<div class="hdr">
+  <img src="logo_acs.png" alt="ACS">
+  <div class="ref">
+    <b>DOC. No. PC-P3-C-02 &nbsp; REV. A</b><br>
+    FECHA: 09/12/2026<br>
+    ELABORÓ: ING. RICARDO MORALES
+  </div>
+</div>
+
+<h1 style="margin-top:4px;font-size:14pt">COMPARATIVO DE COSTOS – TRES ESQUEMAS DE REACTORES DE LÍNEA</h1>
+<div class="sub">CLIENTE: POLLO CIBAO &nbsp;·&nbsp; PROYECTO: GRANJA PALMILLA 3 – TABLERO DE AMBIENTE CONTROLADO (12 NAVES, 21 VARIADORES POR NAVE)</div>
+
+<div class="small" style="margin:-4px 0 4px"><b>A. Actual:</b> un reactor de 75 A para la barra de 21 variadores. &nbsp;<b>B. Tres grupos:</b> un reactor por grupo (extractores 1–7, extractores 8–14, comederos/bombas/silo), cada uno con su interruptor. &nbsp;<b>C. Un reactor por variador:</b> 14 de 3 HP y 7 de 1 HP.</div>
+<h2>1. Reactores – precio de lista TCI 2026 (USD), versión abierta</h2>
+<table>
+  <tr><th>Esquema</th><th>Aplicación</th><th>Modelo TCI</th><th>Características</th><th class="c">Cant.</th><th class="n">P. lista</th><th class="n">Subtotal</th></tr>
+  <tr><td><b>A</b></td><td>Barra completa</td><td>KDRF28H</td><td>25 HP, 75 A, 5 % Z</td><td class="c">1</td><td class="n">879.00</td><td class="n">879.00</td></tr>
+  <tr class="tot"><td colspan="6">Total por nave – A</td><td class="n">879.00</td></tr>
+  <tr><td rowspan="2"><b>B</b></td><td>Extractores 1–7 / 8–14</td><td>KDRD22H</td><td>15 HP, 47 A, 5 % Z</td><td class="c">2</td><td class="n">673.00</td><td class="n">1,346.00</td></tr>
+  <tr><td>Comederos, bombas, silo</td><td>KDRB26H</td><td>7.5 HP, 26 A, 5 % Z</td><td class="c">1</td><td class="n">308.00</td><td class="n">308.00</td></tr>
+  <tr class="tot"><td colspan="6">Total por nave – B</td><td class="n">1,654.00</td></tr>
+  <tr><td rowspan="2"><b>C</b></td><td>Variador de extractor (3 HP)</td><td>KDRAA28H2</td><td>3 HP, 11 A, 5 % Z</td><td class="c">14</td><td class="n">206.00</td><td class="n">2,884.00</td></tr>
+  <tr><td>Variador de comedero, bomba o silo (1 HP)</td><td>KDRMA24H1</td><td>1 HP, 5 A, 5 % Z</td><td class="c">7</td><td class="n">172.00</td><td class="n">1,204.00</td></tr>
+  <tr class="tot"><td colspan="6">Total por nave – C</td><td class="n">4,088.00</td></tr>
+</table>
+<div class="small" style="margin-top:3px">Todos los modelos: 208/240 V, trifásicos, alta impedancia (High-Z). Variante para riel DIN en el esquema C: KDRAA28H2DR (US$242) y KDRMA24H1DR (US$208), total US$4,844 por nave.</div>
+
+<h2>2. Resumen</h2>
+<table>
+  <tr><th>Esquema</th><th class="c">Reactores por nave</th><th class="c">Puntos de conexión de potencia*</th><th class="c">Pérdidas nominales</th><th class="n">Por nave</th><th class="n">12 naves</th><th class="n">vs. A</th></tr>
+  <tr><td>A. Actual</td><td class="c">1</td><td class="c">6</td><td class="c">151 W</td><td class="n">879.00</td><td class="n">10,548.00</td><td class="n">—</td></tr>
+  <tr><td>B. Tres grupos</td><td class="c">3</td><td class="c">18</td><td class="c">282 W</td><td class="n">1,654.00</td><td class="n">19,848.00</td><td class="n">+9,300.00 (+88 %)</td></tr>
+  <tr><td>C. Un reactor por variador</td><td class="c">21</td><td class="c">126</td><td class="c">825 W</td><td class="n">4,088.00</td><td class="n">49,056.00</td><td class="n">+38,508.00 (+365 %)</td></tr>
+</table>
+<div class="small" style="margin-top:3px">* Bornes de entrada y salida de los reactores (3 + 3 por reactor). Pérdidas a corriente nominal de cada reactor según TCI; a la carga real son menores.</div>
+
+<h2>3. Comparación técnica</h2>
+<table>
+  <tr><th style="width:22%">Criterio</th><th>A. Actual</th><th>B. Tres grupos</th><th>C. Un reactor por variador</th></tr>
+  <tr><td>Efecto de la falla de un reactor</td><td>Se detiene toda la nave</td><td>Se detiene un grupo (máx. 7 extractores)</td><td>Se detiene un solo motor</td></tr>
+  <tr><td>Puntos de conexión expuestos a aflojarse</td><td>Pocos, pero críticos</td><td>Moderados</td><td>Muchos, cada uno de bajo impacto</td></tr>
+  <tr><td>Calibre de conductores en bornes</td><td>35 mm² (al límite del borne)</td><td>≈ 16 mm² (G1, G2)</td><td>Calibre de cada variador (pequeño)</td></tr>
+  <tr><td>Espacio y calor en el tablero</td><td>Mínimo</td><td>Moderado</td><td>Alto: 21 reactores en tablero, validar espacio y ventilación</td></tr>
+  <tr><td>Componentes adicionales</td><td>—</td><td>3 interruptores de grupo (≈ 50/50/30 A)</td><td>Ninguno, si cada variador ya tiene su protección individual (verificar)</td></tr>
+  <tr><td>Aplicación recomendada</td><td>Instalación existente + bypass (plano PC-P3-E-01)</td><td>Proyectos nuevos: balance costo/continuidad</td><td>Cargas críticas o variadores dispersos</td></tr>
+</table>
+
+<h2>4. Consideraciones</h2>
+<ol>
+  <li><b>Precios:</b> lista pública de TCI en USD (Product &amp; Price Guide 2026, rev. 12/12/2025). No incluyen descuentos de distribuidor, flete, seguro, aranceles, ITBIS, interruptores, conductores ni mano de obra.</li>
+  <li>Esquema C dimensionado por la potencia del variador (3 HP y 1 HP), con alimentación trifásica desde la barra. Los reactores de salida existentes (comederos y bombas) se mantienen en los tres esquemas y no se incluyen.</li>
+  <li>En los tres esquemas se recomienda el contacto de alarma de disparo del interruptor principal hacia el controlador de clima.</li>
+</ol>
+
+<div class="foot"><span>PC-P3-C-02 · Comparativo de costos – tres esquemas de reactores</span><span>Hoja 1 de 1</span></div>
+</body></html>
