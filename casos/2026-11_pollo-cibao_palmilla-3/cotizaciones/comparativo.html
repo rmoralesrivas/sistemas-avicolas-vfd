@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@page { size: letter; margin: 13mm 15mm 16mm 15mm; }
+body { font-family: 'Liberation Sans Narrow','Arial Narrow',Arial,sans-serif; font-size: 10pt; color:#000; }
+.hdr { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #000; padding-bottom:6px; }
+.hdr img { height:44px; }
+.hdr .ref { text-align:right; font-size:9.5pt; line-height:1.35; }
+h1 { font-size:15pt; margin:10px 0 2px; letter-spacing:.2px; }
+.sub { font-size:10.5pt; margin-bottom:12px; }
+h2 { font-size:11.5pt; margin:8px 0 4px; text-transform:uppercase; border-bottom:1px solid #000; padding-bottom:2px; }
+table { width:100%; border-collapse:collapse; font-size:10pt; }
+th, td { border:1px solid #000; padding:3px 6px; vertical-align:top; }
+th { background:#e6e6e6; text-align:left; }
+td.n, th.n { text-align:right; white-space:nowrap; }
+td.c, th.c { text-align:center; }
+tr.tot td { font-weight:bold; background:#f2f2f2; }
+.small { font-size:9pt; }
+ol { margin:4px 0 0 18px; padding:0; font-size:9.5pt; }
+ol li { margin-bottom:3px; }
+.foot { position:fixed; bottom:0; left:0; right:0; font-size:8.5pt; border-top:1px solid #000; padding-top:3px; display:flex; justify-content:space-between; }
+body{padding-bottom:6mm} ol li{margin-bottom:1px}</style></head><body>
+
+<div class="hdr">
+  <img src="logo_acs.png" alt="ACS">
+  <div class="ref">
+    <b>DOC. No. PC-P3-C-01 &nbsp; REV. A</b><br>
+    FECHA: 09/12/2026<br>
+    ELABORÓ: ING. RICARDO MORALES
+  </div>
+</div>
+
+<h1 style="margin-top:6px">COMPARATIVO DE COSTOS – REACTORES DE LÍNEA</h1>
+<div class="sub">CLIENTE: POLLO CIBAO &nbsp;·&nbsp; PROYECTO: GRANJA PALMILLA 3 – TABLERO DE AMBIENTE CONTROLADO (12 NAVES)</div>
+
+<h2>1. Esquemas comparados (por nave)</h2>
+<table>
+  <tr><th style="width:22%">Esquema</th><th>Descripción</th></tr>
+  <tr><td><b>A. Actual</b></td><td>Un reactor de línea de 75 A alimenta la barra completa de 21 variadores (14 extractores, 4 comederos, 2 bombas, silo). Interruptor principal 175 A.</td></tr>
+  <tr><td><b>B. Tres grupos</b></td><td>La barra se divide en tres grupos, cada uno con su interruptor y su reactor: Grupo 1 = extractores 1–7; Grupo 2 = extractores 8–14; Grupo 3 = comederos, bombas y silo. Interruptor principal 175 A se mantiene.</td></tr>
+</table>
+
+<h2>2. Reactores – precio de lista TCI (USD)</h2>
+<table>
+  <tr><th>Esquema</th><th>Grupo / función</th><th>Modelo TCI</th><th>Características</th><th class="c">Cant.</th><th class="n">P. lista</th><th class="n">Subtotal</th></tr>
+  <tr><td rowspan="1"><b>A. Actual</b></td><td>Barra completa</td><td>KDRF28H</td><td>25 HP, 75 A, 5 % Z, 208/240 V, abierto</td><td class="c">1</td><td class="n">932.00</td><td class="n">932.00</td></tr>
+  <tr class="tot"><td colspan="6">Total por nave – esquema A</td><td class="n">932.00</td></tr>
+  <tr><td rowspan="3"><b>B. Tres grupos</b></td><td>G1: extractores 1–7</td><td>KDRD22H</td><td>15 HP, 47 A, 5 % Z, 208/240 V, abierto</td><td class="c">1</td><td class="n">713.00</td><td class="n">713.00</td></tr>
+  <tr><td>G2: extractores 8–14</td><td>KDRD22H</td><td>15 HP, 47 A, 5 % Z, 208/240 V, abierto</td><td class="c">1</td><td class="n">713.00</td><td class="n">713.00</td></tr>
+  <tr><td>G3: comederos, bombas, silo</td><td>KDRB26H</td><td>7.5 HP, 26 A, 5 % Z, 208/240 V, abierto</td><td class="c">1</td><td class="n">308.00</td><td class="n">308.00</td></tr>
+  <tr class="tot"><td colspan="6">Total por nave – esquema B</td><td class="n">1,734.00</td></tr>
+</table>
+
+<h2>3. Resumen</h2>
+<table>
+  <tr><th>Concepto</th><th class="n">Por nave</th><th class="n">12 naves</th></tr>
+  <tr><td>A. Actual (1 reactor 75 A)</td><td class="n">932.00</td><td class="n">11,184.00</td></tr>
+  <tr><td>B. Tres grupos (2 × 47 A + 1 × 26 A)</td><td class="n">1,734.00</td><td class="n">20,808.00</td></tr>
+  <tr class="tot"><td>Diferencia B – A (reactores)</td><td class="n">+802.00 (+86 %)</td><td class="n">+9,624.00</td></tr>
+</table>
+
+<h2>4. Componentes adicionales del esquema B (no incluidos arriba)</h2>
+<table>
+  <tr><th>Componente</th><th class="c">Cant. por nave</th><th>Observación</th></tr>
+  <tr><td>Interruptor de grupo 3P ≈ 50 A (G1, G2)</td><td class="c">2</td><td rowspan="2">Cotización en curso con distribuidores locales (Terasaki / Schneider). La selectividad con el principal de 175 A se verifica con las curvas del fabricante.</td></tr>
+  <tr><td>Interruptor de grupo 3P ≈ 30 A (G3)</td><td class="c">1</td></tr>
+  <tr><td>Conductores y terminales de cada grupo (≈ 16 mm² en G1/G2)</td><td class="c">—</td><td>Calibre compatible con los bornes de los reactores de 47 A; elimina el cable de 35 mm² en bornes al límite.</td></tr>
+  <tr><td>Espacio en tablero y mano de obra</td><td class="c">—</td><td>Tres reactores en lugar de uno; validar espacio disponible en cada tablero existente.</td></tr>
+</table>
+
+<h2>5. Consideraciones</h2>
+<ol>
+  <li><b>Precios:</b> lista pública de TCI en USD, versión abierta (open chassis), consultada el 09/12/2026 en distribuidor autorizado de TCI. No incluyen descuentos de distribuidor, flete, seguro, aranceles ni ITBIS.</li>
+  <li><b>Esquema B, ventaja principal:</b> elimina el punto único de falla. Si un grupo de extractores queda fuera de servicio, los otros 7 extractores y los equipos del grupo 3 siguen operando sin intervención.</li>
+  <li><b>Carga de los reactores:</b> en el esquema B cada reactor de extractores opera aproximadamente al 60–70 % de su capacidad, con margen térmico frente al esquema actual.</li>
+  <li><b>Alternativa de menor costo para instalaciones existentes:</b> bypass del reactor actual con tres interruptores de 125 A (plano PC-P3-E-01). Conserva el reactor existente; el costo adicional se limita a los interruptores y su instalación.</li>
+  <li>El contacto de alarma de disparo del interruptor principal hacia el controlador de clima se recomienda en ambos esquemas.</li>
+</ol>
+
+<div class="foot"><span>PC-P3-C-01 · Comparativo de costos – reactores de línea</span><span>Hoja 1 de 1</span></div>
+</body></html>
