@@ -54,3 +54,25 @@ Breaker principal ── Bus ──┬── Breaker ≈50 A ── Reactor ≈4
 - Si falla A o B, quedan 7 extractores funcionando sin intervención; si falla C, siguen los 14 extractores.
 - Los reactores trabajan al 60–70 % (con margen) y el cable de 16 mm² queda dentro del rango de la bornera.
 - **Pendiente:** selectividad entre los breakers de grupo y el principal (tablas de Terasaki o breakers limitadores de corriente), y los modelos exactos de TCI.
+
+## Actualización 9 dic 2026: bypass con tres breakers y papel del main de 175 A
+
+### Esquema
+Los seccionadores se sustituyen por **tres breakers de 125 A, 3 polos**, de marca reconocida (preferiblemente Terasaki, igual que el main):
+- **A:** entrada del reactor.
+- **B:** salida del reactor.
+- **C:** bypass directo al bus.
+
+Normal: A y B cerrados, C abierto. Falla del reactor: abrir A y B, cerrar C. Si se cierra C con A y B cerrados, el bypass solo queda en paralelo con el reactor. No es un cortocircuito, así que el enclavamiento mecánico es opcional.
+
+Cotizaciones y proveedores: repositorio `proveedores-rd`.
+
+### Argumento: el main de 175 A se mantiene
+El main de 175 A **no se toca y sigue siendo el principal del tablero**. Los breakers de 125 A **no lo cuestionan, lo complementan**:
+1. **Son dos niveles con funciones distintas.** El main protege la acometida y el tablero completo, y es el seccionamiento general. Los de 125 A son dispositivos de maniobra del bypass y protección local de cada camino.
+2. **Selectividad.** Con 125 A aguas abajo y 175 A aguas arriba, una falla en el camino del reactor (como la del 21 nov) dispara primero el breaker local. El main queda cerrado y el operador solo tiene que pasar a C. Con un main ajustado a la carga no habría margen para escalonar los dos niveles.
+3. **El main conserva su holgura** para el arranque simultáneo de los ventiladores después de un corte, para variaciones de la red y para ampliaciones. Esos son los argumentos de dimensionamiento que presenta ACS.
+4. **Resultado:** el reactor y sus conexiones quedan protegidos a 125 A, más cerca de su corriente real, sin perder la robustez del main.
+
+### Nota interna (no para el cliente)
+Revisar el calibre de los tramos que quedan solo bajo el main de 175 A (del main a los breakers A y C). Deben ser cortos y de un calibre acorde a 175 A, o el argumento de "protección por niveles" queda incompleto.
