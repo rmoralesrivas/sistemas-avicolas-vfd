@@ -310,9 +310,10 @@ for i, s in enumerate(notes):
     text(NX, NY + 20 + i * 15, s, 10)
 
 # ---------- Cajetín ----------
-CX, CY, CW, CH = 1047, 900, 500, 183
+import base64
+LOGO = base64.b64encode(open("logo_acs.png", "rb").read()).decode()
+CX, CY, CW, CH = 1047, 870, 500, 213
 rect(CX, CY, CW, CH, 2.0)
-# revisiones
 line(CX, CY + 22, CX + CW, CY + 22, 1)
 text(CX + 6, CY + 15, "REV.", 9, bold=True)
 text(CX + 46, CY + 15, "FECHA", 9, bold=True)
@@ -329,17 +330,19 @@ def cell(x, y, w, h, lab, val, vsize=11, vbold=False):
     text(x + 5, y + 11, lab, 8)
     text(x + 5, y + h - 7, val, vsize, bold=vbold)
 
-cell(CX, CY + 44, 250, 34, "CLIENTE", "POLLO CIBAO", 12, True)
-cell(CX + 250, CY + 44, 250, 34, "PROYECTO", "GRANJA PALMILLA 3 – TABLERO DE VENTILACIÓN")
-cell(CX, CY + 78, 500, 40, "TÍTULO", "DIAGRAMA UNIFILAR – BYPASS DE REACTOR DE LÍNEA", 14, True)
-cell(CX, CY + 118, 125, 32, "DIBUJÓ", "R. MORALES")
-cell(CX + 125, CY + 118, 125, 32, "REVISÓ", "")
-cell(CX + 250, CY + 118, 125, 32, "APROBÓ", "")
-cell(CX + 375, CY + 118, 125, 32, "FECHA", "09/12/2026")
-cell(CX, CY + 150, 125, 33, "ESCALA", "S/E")
-cell(CX + 125, CY + 150, 125, 33, "HOJA", "1 DE 1")
-cell(CX + 250, CY + 150, 165, 33, "PLANO No.", "PC-P3-E-01", 12, True)
-cell(CX + 415, CY + 150, 85, 33, "REV.", "A", 12, True)
+rect(CX, CY + 44, 170, 80, 0.8)
+add(f'<image x="{CX + 12}" y="{CY + 52}" width="146" height="58" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{LOGO}"/>')
+cell(CX + 170, CY + 44, 330, 34, "CLIENTE", "POLLO CIBAO", 12, True)
+cell(CX + 170, CY + 78, 330, 46, "PROYECTO", "GRANJA PALMILLA 3 – TABLERO DE AMBIENTE CONTROLADO", 11)
+cell(CX, CY + 124, 500, 36, "TÍTULO", "DIAGRAMA UNIFILAR – BYPASS DE REACTOR DE LÍNEA", 14, True)
+cell(CX, CY + 160, 155, 26, "DIBUJÓ", "ING. RICARDO MORALES", 10)
+cell(CX + 155, CY + 160, 115, 26, "REVISÓ", "")
+cell(CX + 270, CY + 160, 115, 26, "APROBÓ", "")
+cell(CX + 385, CY + 160, 115, 26, "FECHA", "09/12/2026", 10)
+cell(CX, CY + 186, 125, 27, "ESCALA", "S/E", 10)
+cell(CX + 125, CY + 186, 125, 27, "HOJA", "1 DE 1", 10)
+cell(CX + 250, CY + 186, 165, 27, "PLANO No.", "PC-P3-E-01", 12, True)
+cell(CX + 415, CY + 186, 85, 27, "REV.", "A", 12, True)
 
 add("</svg>")
 svg = "\n".join(out)
