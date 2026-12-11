@@ -91,3 +91,14 @@ Por nave son 2 breakers nuevos en lugar de 3. Ya no hay argumento de selectivida
 Pendiente: verificar la protección del alimentador aguas arriba y que Terasaki tenga enclavamiento para el E250.
 
 Plano: `planos/PC-P3-E-01_Unifilar_Bypass_RevB.pdf`.
+
+### Cargas auxiliares (confirmado el 10 dic 2026)
+El tablero de cada galpón también alimenta las cargas auxiliares:
+- el winche de presión estática (actuadores de las entradas de túnel);
+- el controlador SKOV;
+- la iluminación interior (luz blanca y luz azul) y la exterior;
+- los tomacorrientes y la luz del cuarto eléctrico.
+
+En la rev. B se dibujan colgando de la barra principal, después de Q2/Q3, para que operen tanto en modo normal como en bypass. Hay que verificar en sitio dónde están conectadas hoy; si están antes del reactor, se reubican a la barra.
+
+El SKOV necesita respaldo de batería para señalizar la alarma con el tablero desenergizado.

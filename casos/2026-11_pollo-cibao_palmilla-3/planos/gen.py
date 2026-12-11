@@ -164,9 +164,9 @@ dot(X0, 600)
 dot(XB, 600)
 
 # ---------- Barra ----------
-XB0, XB1 = 200, 1200
+XB0, XB1 = 200, 1290
 line(XB0, 600, XB1, 600, 4.5)
-text(XB1 - 4, 590, "BARRA DE VARIADORES 240 VAC, 3F", 11, "end", True)
+text(XB1 - 4, 590, "BARRA PRINCIPAL 240 VAC, 3F", 11, "end", True)
 
 # ---------- Cargas ----------
 def drop(x, tag_vfd, tag_m, ph="3~", out_reactor=None):
@@ -217,6 +217,22 @@ bracket(930, 1000, "2 BOMBAS 3/4 HP", "VARIADOR 1 HP + REACTOR DE SALIDA")
 drop(1120, "U21", "SL01")
 bracket(1120, 1120, "SILO 1 HP", "VARIADOR 1 HP")
 
+# ---------- Cargas auxiliares ----------
+XA = 1240
+dot(XA, 600)
+line(XA, 600, XA, 612)
+breaker(XA, 612, "QA", ["PROTECCIONES DE CIRCUITOS", "AUXILIARES (EXISTENTES)"])
+rect(1175, 704, 360, 132, 1.3)
+line(XA, 692, XA, 704)
+text(1185, 722, "CARGAS AUXILIARES DEL GALPÓN", 11, bold=True)
+for i, s_ in enumerate(["•  WINCHE DE PRESIÓN ESTÁTICA (ENTRADAS DE TÚNEL)",
+                        "•  CONTROLADOR DE CLIMA SKOV",
+                        "•  ILUMINACIÓN INTERIOR (LUZ BLANCA / LUZ AZUL)",
+                        "•  ILUMINACIÓN EXTERIOR",
+                        "•  TOMACORRIENTES Y LUZ DEL CUARTO ELÉCTRICO",
+                        "    VER NOTAS 6 Y 7"]):
+    text(1185, 742 + i * 15, s_, 10)
+
 # ---------- Tabla de operación ----------
 TX, TY = 900, 80
 text(TX, TY, "TABLA DE OPERACIÓN", 13, bold=True)
@@ -247,15 +263,15 @@ for i, s in enumerate(steps):
 text(TX, SY + 22 + 6 * 17 + 8, "RETORNO A NORMAL: ABRIR Q3 → CERRAR Q2 → CERRAR Q1.", 11, bold=True)
 
 # ---------- Simbología ----------
-LX, LY = 1270, 440
-rect(LX, LY, 270, 400, 1.0)
-text(LX + 135, LY + 20, "SIMBOLOGÍA", 12, "middle", True)
-line(LX, LY + 28, LX + 270, LY + 28, 1.0)
+LX, LY = 900, 372
+rect(LX, LY, 640, 186, 1.0)
+text(LX + 320, LY + 20, "SIMBOLOGÍA", 12, "middle", True)
+line(LX, LY + 28, LX + 640, LY + 28, 1.0)
 
 
-def leg(y, draw, label):
-    draw(LX + 40, y)
-    text(LX + 85, y + 28, label, 10)
+def leg(y, draw, label, col=0):
+    draw(LX + 40 + col * 320, y)
+    text(LX + 85 + col * 320, y + 28, label, 10)
 
 
 def leg_brk(x, y):
@@ -294,12 +310,12 @@ def leg_dash(x, y):
     line(x - 20, y + 27, x + 20, y + 27, 1.0, "6 4")
 
 
-leg(LY + 34, leg_brk, "INTERRUPTOR AUTOMÁTICO 3P")
-leg(LY + 94, leg_coil, "REACTOR (INDUCTOR CON NÚCLEO)")
-leg(LY + 154, leg_vfd, "VARIADOR DE FRECUENCIA")
-leg(LY + 214, leg_m, "MOTOR")
-leg(LY + 274, leg_al, "CONTACTO AUXILIAR NA")
-leg(LY + 334, leg_dash, "ENCLAVAMIENTO / SEÑAL")
+leg(LY + 30, leg_brk, "INTERRUPTOR AUTOMÁTICO")
+leg(LY + 80, leg_coil, "REACTOR (INDUCTOR CON NÚCLEO)")
+leg(LY + 130, leg_vfd, "VARIADOR DE FRECUENCIA")
+leg(LY + 30, leg_m, "MOTOR", 1)
+leg(LY + 80, leg_al, "CONTACTO AUXILIAR NA", 1)
+leg(LY + 130, leg_dash, "ENCLAVAMIENTO / SEÑAL", 1)
 
 # ---------- Notas ----------
 NX, NY = 60, 920
@@ -311,7 +327,9 @@ notes = [
     "3.  VERIFICAR LA PROTECCIÓN DEL ALIMENTADOR AGUAS ARRIBA (TRANSFORMADOR) Y EL ESPACIO EN TABLERO PARA Q2 Y Q3.",
     "4.  MANIOBRAR Q2 SOLO CON Q1 ABIERTO. LA OPERACIÓN EN BYPASS ES TEMPORAL HASTA LA REPARACIÓN DEL REACTOR.",
     "5.  CONEXIONES DE POTENCIA CON TERMINALES DE COMPRESIÓN COMPATIBLES CON LOS BORNES DE CADA EQUIPO, APRIETE SEGÚN FABRICANTE.",
-    "6.  ACTUADORES DE ENTRADAS DE TÚNEL NO INCLUIDOS EN ESTE DIAGRAMA.",
+    "6.  LAS CARGAS AUXILIARES SE ALIMENTAN DE LA BARRA PRINCIPAL (DESPUÉS DE Q2 / Q3) PARA QUE OPEREN TANTO EN MODO NORMAL COMO EN BYPASS.",
+    "     VERIFICAR EN SITIO SU PUNTO DE CONEXIÓN ACTUAL; SI ESTÁN ANTES DEL REACTOR, REUBICARLAS A LA BARRA.",
+    "7.  EL CONTROLADOR SKOV DEBE CONTAR CON RESPALDO DE BATERÍA PARA SEÑALIZAR LA ALARMA CON EL TABLERO DESENERGIZADO.",
 ]
 for i, s in enumerate(notes):
     text(NX, NY + 20 + i * 15, s, 10)
@@ -329,7 +347,7 @@ line(CX + 40, CY, CX + 40, CY + 44, 0.8)
 line(CX + 120, CY, CX + 120, CY + 44, 0.8)
 text(CX + 6, CY + 37, "B", 10)
 text(CX + 46, CY + 37, "10/12/2026", 10)
-text(CX + 126, CY + 37, "BYPASS CON DOS PRINCIPALES DE 175 A ENCLAVADOS", 10)
+text(CX + 126, CY + 37, "DOS PRINCIPALES DE 175 A ENCLAVADOS; CARGAS AUXILIARES", 10)
 line(CX, CY + 44, CX + CW, CY + 44, 1.4)
 
 def cell(x, y, w, h, lab, val, vsize=11, vbold=False):
