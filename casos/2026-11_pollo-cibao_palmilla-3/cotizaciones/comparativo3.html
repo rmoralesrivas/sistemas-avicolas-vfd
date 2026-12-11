@@ -25,8 +25,8 @@ body{padding-bottom:3mm} ol li{margin-bottom:1px}</style></head><body>
 <div class="hdr">
   <img src="logo_acs.png" alt="ACS">
   <div class="ref">
-    <b>DOC. No. PC-P3-C-02 &nbsp; REV. A</b><br>
-    FECHA: 09/12/2026<br>
+    <b>DOC. No. PC-P3-C-02 &nbsp; REV. B</b><br>
+    FECHA: 10/12/2026<br>
     ELABORÓ: ING. RICARDO MORALES
   </div>
 </div>
@@ -65,13 +65,13 @@ body{padding-bottom:3mm} ol li{margin-bottom:1px}</style></head><body>
   <tr><td>Puntos de conexión expuestos a aflojarse</td><td>Pocos, pero críticos</td><td>Moderados</td><td>Muchos, cada uno de bajo impacto</td></tr>
   <tr><td>Calibre de conductores en bornes</td><td>35 mm² (al límite del borne)</td><td>≈ 16 mm² (G1, G2)</td><td>Calibre de cada variador (pequeño)</td></tr>
   <tr><td>Espacio y calor en el tablero</td><td>Mínimo</td><td>Moderado</td><td>Alto: 21 reactores en tablero, validar espacio y ventilación</td></tr>
-  <tr><td>Componentes adicionales</td><td>Recomendado: bypass con 3 interruptores de 125 A</td><td>3 interruptores de grupo (≈ 50/50/30 A)</td><td>Ninguno: cada variador ya tiene su propio interruptor</td></tr>
+  <tr><td>Componentes adicionales</td><td>Recomendado: bypass con 2 interruptores adicionales de 175 A</td><td>3 interruptores de grupo (≈ 50/50/30 A)</td><td>Ninguno: cada variador ya tiene su propio interruptor</td></tr>
   <tr><td>Aplicación recomendada</td><td>Instalación existente + bypass (plano PC-P3-E-01)</td><td>Proyectos nuevos: balance costo/continuidad</td><td>Cargas críticas o variadores dispersos</td></tr>
 </table>
 
 <h2>4. Consideraciones</h2>
 <ol>
-  <li><b>Si se mantiene el esquema A, se recomienda instalar el bypass del reactor</b> (plano PC-P3-E-01): tres interruptores de 125 A que permiten aislar el reactor y alimentar la barra directamente en caso de falla, más el contacto de alarma al controlador de clima. Así la nave recupera la ventilación en minutos sin esperar la reparación, conservando el reactor existente.</li>
+  <li><b>Si se mantiene el esquema A, se recomienda instalar el bypass del reactor</b> (plano PC-P3-E-01 rev. B): un segundo interruptor principal de 175 A para el bypass, enclavado con el existente, y uno de 175 A a la salida del reactor, que permiten aislarlo y alimentar la barra directamente en caso de falla, más el contacto de alarma al controlador de clima. Así la nave recupera la ventilación en minutos sin esperar la reparación, conservando el reactor existente.</li>
   <li><b>Precios:</b> lista pública de TCI en USD (Product &amp; Price Guide 2026, rev. 12/12/2025). No incluyen descuentos de distribuidor, flete, seguro, aranceles, ITBIS, interruptores, conductores ni mano de obra.</li>
   <li>Esquema C dimensionado por la potencia del variador (3 HP y 1 HP), con alimentación trifásica desde la barra. Los reactores de salida existentes (comederos y bombas) se mantienen en los tres esquemas y no se incluyen.</li>
   <li>En los tres esquemas se recomienda el contacto de alarma de disparo del interruptor principal hacia el controlador de clima.</li>
