@@ -99,6 +99,4 @@ El tablero de cada galpón también alimenta las cargas auxiliares:
 - la iluminación interior (luz blanca y luz azul) y la exterior;
 - los tomacorrientes y la luz del cuarto eléctrico.
 
-En la rev. B se dibujan colgando de la barra principal, después de Q2/Q3, para que operen tanto en modo normal como en bypass. Hay que verificar en sitio dónde están conectadas hoy; si están antes del reactor, se reubican a la barra.
-
-El SKOV necesita respaldo de batería para señalizar la alarma con el tablero desenergizado.
+En la rev. B se dibujan colgando de la barra principal, después de Q2/Q3, para que operen tanto en modo normal como en bypass. Confirmado el 10 dic: todas están después del reactor y el SKOV tiene batería de respaldo.
