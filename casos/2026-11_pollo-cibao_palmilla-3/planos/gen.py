@@ -169,13 +169,25 @@ line(XB0, 600, XB1, 600, 4.5)
 text(XB1 - 4, 590, "BARRA PRINCIPAL 240 VAC, 3F", 11, "end", True)
 
 # ---------- Cargas ----------
+def small_breaker(x, y):
+    """Interruptor compacto (altura 40) para derivaciones."""
+    line(x, y, x, y + 10)
+    c = 3
+    line(x - c, y + 10 - c, x + c, y + 10 + c, 1.2)
+    line(x - c, y + 10 + c, x + c, y + 10 - c, 1.2)
+    line(x, y + 32, x - 10, y + 13, 1.4)
+    line(x, y + 32, x, y + 40)
+    return y + 40
+
+
 def drop(x, tag_vfd, tag_m, ph="3~", out_reactor=None):
     dot(x, 600)
-    line(x, 600, x, 640)
-    y = vfd(x, 640, tag_vfd)
+    yb = small_breaker(x, 600)
+    line(x, yb, x, 648)
+    y = vfd(x, 648, tag_vfd)
     if out_reactor:
-        line(x, y, x, y + 12)
-        y = coil(x, y + 12, 2, 6, core=True)
+        line(x, y, x, y + 8)
+        y = coil(x, y + 8, 2, 6, core=True)
         text(x + 12, y - 6, out_reactor, 9, bold=True)
         line(x, y, x, 772)
     else:
@@ -330,6 +342,7 @@ notes = [
     "6.  LAS CARGAS AUXILIARES ESTÁN CONECTADAS A LA BARRA PRINCIPAL, DESPUÉS DEL REACTOR (Q2 / Q3): OPERAN TANTO EN MODO NORMAL COMO EN BYPASS.",
     "7.  EL CONTROLADOR SKOV CUENTA CON BATERÍA DE RESPALDO Y SEÑALIZA LA ALARMA CON EL TABLERO DESENERGIZADO. VERIFICAR SU AUTONOMÍA EN EL",
     "     MANTENIMIENTO PREVENTIVO.",
+    "8.  CADA VARIADOR CUENTA CON SU PROPIO INTERRUPTOR AUTOMÁTICO INDIVIDUAL (EXISTENTE), AGUAS ABAJO DE LA BARRA PRINCIPAL.",
 ]
 for i, s in enumerate(notes):
     text(NX, NY + 20 + i * 15, s, 10)
