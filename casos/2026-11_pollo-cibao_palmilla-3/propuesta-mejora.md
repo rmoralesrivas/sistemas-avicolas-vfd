@@ -76,3 +76,18 @@ El main de 175 A **no se toca y sigue siendo el principal del tablero**. Los bre
 
 ### Nota interna (no para el cliente)
 Revisar el calibre de los tramos que quedan solo bajo el main de 175 A (del main a los breakers A y C). Deben ser cortos y de un calibre acorde a 175 A, o el argumento de "protección por niveles" queda incompleto.
+
+## Actualización 10 dic 2026: rev. B, dos principales de 175 A enclavados
+ACS (Lucas y Yanuel) pide no presentar breakers por debajo de 175 A, porque llevan dos años defendiendo ese criterio ante el cliente.
+
+Se elimina el principal único Q0 y queda este esquema:
+- **Q1:** el E250-SF de 175 A existente, ahora principal de la rama del reactor.
+- **Q3:** E250-SF de 175 A nuevo, principal del bypass, con enclavamiento mecánico respecto de Q1.
+- **Q2:** E250-SF de 175 A nuevo, para aislar la salida del reactor.
+- Contactos AL de Q1 y Q3 cableados en paralelo hacia el SKOV.
+
+Por nave son 2 breakers nuevos en lugar de 3. Ya no hay argumento de selectividad: cada camino tiene su propio principal de 175 A.
+
+Pendiente: verificar la protección del alimentador aguas arriba y que Terasaki tenga enclavamiento para el E250.
+
+Plano: `planos/PC-P3-E-01_Unifilar_Bypass_RevB.pdf`.

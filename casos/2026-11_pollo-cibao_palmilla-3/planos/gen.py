@@ -105,54 +105,61 @@ for i, r in enumerate(rows):
     text(30, y, r, 11, "middle")
     text(W - 30, y, r, 11, "middle")
 
-# ---------- Acometida y principal ----------
-X0 = 260
-add(f'<path d="M {X0-6} 92 L {X0} 104 L {X0+6} 92 Z" fill="#000"/>')
-line(X0, 62, X0, 110)
-text(X0 + 14, 70, "ACOMETIDA 240 VAC, 3F, 60 Hz", 11, bold=True)
-text(X0 + 14, 83, "DESDE TRANSFORMADOR DE LA GRANJA", 10)
-breaker(X0, 110, "Q0", ["INTERRUPTOR PRINCIPAL", "TERASAKI TEMBREAK E250-SF", "3P, In = 175 A"], left=True)
+# ---------- Acometida y principales ----------
+X0, XB = 260, 470
+XM = (X0 + XB) // 2
+line(XM, 62, XM, 120)
+add(f'<path d="M {XM-6} 92 L {XM} 104 L {XM+6} 92 Z" fill="#000"/>')
+text(XM + 14, 70, "ACOMETIDA 240 VAC, 3F, 60 Hz", 11, bold=True)
+text(XM + 14, 83, "DESDE TRANSFORMADOR DE LA GRANJA", 10)
+text(XM + 14, 96, "Cu 35 mm²", 9)
+dot(XM, 120)
+line(X0, 120, XB, 120)
+line(X0, 120, X0, 150)
+line(XB, 120, XB, 150)
+breaker(X0, 150, "Q1", ["PRINCIPAL – RAMA REACTOR", "TERASAKI E250-SF (EXISTENTE)", "3P, In = 175 A", "NORMALMENTE CERRADO"], left=True)
+breaker(XB, 150, "Q3", ["PRINCIPAL – BYPASS", "TERASAKI E250-SF (NUEVO)", "3P, In = 175 A", "NORMALMENTE ABIERTO"])
+# enclavamiento mecánico Q1–Q3
+line(X0 - 8, 192, XB - 8, 192, 1.0, "6 4")
+add(f'<path d="M {XM-5} 186 L {XM+5} 192 L {XM-5} 198 Z" fill="none" stroke="#000" stroke-width="1"/>')
+text(XM, 182, "ENCLAVAMIENTO MECÁNICO", 9, "middle", True)
+text(XM, 210, "Q1 / Q3 NO CIERRAN A LA VEZ", 8.5, "middle")
 
-# contacto de alarma AL
-line(X0 - 8, 152, 520, 152, 1.0, "6 4")
-xa = 520
-line(xa, 152, xa, 140, 1.0, "6 4")
-line(xa, 132, xa, 120, 1.4)
-line(xa, 132, xa + 9, 146, 1.4)   # contacto NA
-line(xa, 146, xa, 158, 1.4)
-text(xa + 12, 128, "AL", 10, bold=True)
-line(xa, 158, xa, 172, 1.2)
-line(xa, 172, 600, 172, 1.2)
-line(xa, 120, xa, 106, 1.2)
-line(xa, 106, 600, 106, 1.2)
-rect(600, 92, 190, 94, 1.3)
-text(695, 120, "CONTROLADOR DE CLIMA SKOV", 11, "middle", True)
-text(695, 136, "ENTRADA DIGITAL DE ALARMA", 10, "middle")
-text(695, 150, "\"DISPARO INTERRUPTOR PRINCIPAL\"", 10, "middle")
-text(695, 172, "CONTACTO AL ACCESORIO DE Q0", 9, "middle")
-
-line(X0, 190, X0, 240)
-dot(X0, 240)
-text(X0 - 14, 228, "Cu 35 mm²", 9, "end")
+# ---------- Alarma ----------
+AX = 580
+rect(AX - 75, 270, 70, 88, 1.0, dash="4 3")
+for i, (lab, yy) in enumerate([("AL-Q1", 280), ("AL-Q3", 320)]):
+    pass
+# dos contactos NA en paralelo
+cx1, cx2 = AX - 55, AX - 25
+for cx in (cx1, cx2):
+    line(cx, 282, cx, 298, 1.4)
+    line(cx, 298, cx + 8, 312, 1.4)
+    line(cx, 312, cx, 342, 1.4)
+line(cx1, 282, cx2, 282, 1.2)
+line(cx1, 342, cx2, 342, 1.2)
+text(cx1 - 2, 278, "AL-Q1", 8, "middle", True)
+text(cx2 + 6, 278, "AL-Q3", 8, "middle", True)
+line(cx2, 282, AX + 20, 282, 1.2)
+line(cx2, 342, AX + 20, 342, 1.2)
+rect(AX + 20, 266, 190, 92, 1.3)
+text(AX + 115, 292, "CONTROLADOR DE CLIMA SKOV", 11, "middle", True)
+text(AX + 115, 308, "ENTRADA DIGITAL DE ALARMA", 10, "middle")
+text(AX + 115, 322, "\"DISPARO INTERRUPTOR PRINCIPAL\"", 10, "middle")
+text(AX + 115, 346, "CONTACTOS AL DE Q1 Y Q3 EN PARALELO", 8.5, "middle")
 
 # ---------- Rama reactor ----------
-breaker(X0, 270, "Q1", ["ENTRADA REACTOR", "3P, In = 125 A", "NORMALMENTE CERRADO"])
-line(X0, 240, X0, 270)
-line(X0, 350, X0, 380)
-ye = coil(X0, 380, 3, 9)
-text(X0 + 16, 395, "LR1", 13, bold=True)
-text(X0 + 16, 409, "REACTOR DE LÍNEA TCI KDRF28H", 10)
-text(X0 + 16, 421, "75 A, 5 % Z, 240 V", 10)
-line(X0, ye, X0, 470)
-breaker(X0, 470, "Q2", ["SALIDA REACTOR", "3P, In = 125 A", "NORMALMENTE CERRADO"])
-line(X0, 550, X0, 600)
+line(X0, 230, X0, 262)
+ye = coil(X0, 262, 3, 9)
+text(X0 + 16, 277, "LR1", 13, bold=True)
+text(X0 + 16, 291, "REACTOR DE LÍNEA TCI KDRF28H", 10)
+text(X0 + 16, 303, "75 A, 5 % Z, 240 V (EXISTENTE)", 10)
+line(X0, ye, X0, 350)
+breaker(X0, 350, "Q2", ["SALIDA REACTOR", "TERASAKI E250-SF (NUEVO)", "3P, In = 175 A", "NORMALMENTE CERRADO"])
+line(X0, 430, X0, 600)
 
 # ---------- Rama bypass ----------
-XB = 470
-line(X0, 240, XB, 240)
-line(XB, 240, XB, 270)
-breaker(XB, 270, "Q3", ["BYPASS DE REACTOR", "3P, In = 125 A", "NORMALMENTE ABIERTO"])
-line(XB, 350, XB, 600)
+line(XB, 230, XB, 600)
 dot(X0, 600)
 dot(XB, 600)
 
@@ -229,18 +236,18 @@ for r, row in enumerate([hdr] + data):
 
 SY = 210
 text(TX, SY, "SECUENCIA DE MANIOBRA A BYPASS", 13, bold=True)
-steps = ["1.  ABRIR Q0 (INTERRUPTOR PRINCIPAL).",
-         "2.  ABRIR Q1 Y Q2 (REACTOR AISLADO EN AMBOS LADOS).",
-         "3.  CERRAR Q3 (BYPASS).",
-         "4.  CERRAR Q0. LA VENTILACIÓN SE RESTABLECE.",
-         "5.  SI Q0 DISPARA NUEVAMENTE, LA FALLA NO ESTÁ EN EL REACTOR:",
-         "     MANTENER Q0 ABIERTO Y LLAMAR AL ELECTRICISTA."]
+steps = ["1.  ABRIR Q1 (SI NO SE DISPARÓ) Y LUEGO ABRIR Q2:",
+         "     REACTOR AISLADO EN AMBOS LADOS.",
+         "2.  CERRAR Q3 (BYPASS). LA VENTILACIÓN SE RESTABLECE.",
+         "3.  SI Q3 DISPARA, LA FALLA NO ESTÁ EN EL REACTOR:",
+         "     MANTENER Q3 ABIERTO Y LLAMAR AL ELECTRICISTA.",
+         "4.  REPORTAR LA MANIOBRA A MANTENIMIENTO."]
 for i, s in enumerate(steps):
     text(TX, SY + 22 + i * 17, s, 11)
-text(TX, SY + 22 + 6 * 17 + 8, "RETORNO A NORMAL: ABRIR Q0 → ABRIR Q3 → CERRAR Q1 Y Q2 → CERRAR Q0.", 11, bold=True)
+text(TX, SY + 22 + 6 * 17 + 8, "RETORNO A NORMAL: ABRIR Q3 → CERRAR Q2 → CERRAR Q1.", 11, bold=True)
 
 # ---------- Simbología ----------
-LX, LY = 1270, 460
+LX, LY = 1270, 440
 rect(LX, LY, 270, 400, 1.0)
 text(LX + 135, LY + 20, "SIMBOLOGÍA", 12, "middle", True)
 line(LX, LY + 28, LX + 270, LY + 28, 1.0)
@@ -292,17 +299,17 @@ leg(LY + 94, leg_coil, "REACTOR (INDUCTOR CON NÚCLEO)")
 leg(LY + 154, leg_vfd, "VARIADOR DE FRECUENCIA")
 leg(LY + 214, leg_m, "MOTOR")
 leg(LY + 274, leg_al, "CONTACTO AUXILIAR NA")
-leg(LY + 334, leg_dash, "ACCIONAMIENTO / SEÑAL")
+leg(LY + 334, leg_dash, "ENCLAVAMIENTO / SEÑAL")
 
 # ---------- Notas ----------
 NX, NY = 60, 920
 text(NX, NY, "NOTAS", 12, bold=True)
 notes = [
     "1.  DIAGRAMA DE UNA NAVE TÍPICA. APLICA A LAS 12 NAVES DE LA GRANJA.",
-    "2.  Q0 SE MANTIENE COMO INTERRUPTOR PRINCIPAL (175 A). Q1, Q2 Y Q3 (125 A) SON SELECTIVOS CON Q0: UNA FALLA EN LA RAMA DEL",
-    "     REACTOR ABRE PRIMERO EL INTERRUPTOR DE LA RAMA Y Q0 PERMANECE CERRADO.",
-    "3.  INTERRUPTORES Q1–Q3 DE LA MISMA FAMILIA QUE Q0 (TERASAKI TEMBREAK) O EQUIVALENTE APROBADO.",
-    "4.  MANIOBRAR Q1, Q2 Y Q3 SIEMPRE CON Q0 ABIERTO. LA OPERACIÓN EN BYPASS ES TEMPORAL HASTA LA REPARACIÓN DEL REACTOR.",
+    "2.  Q1 (PRINCIPAL EXISTENTE) Y Q3 SON LOS INTERRUPTORES PRINCIPALES DE 175 A DE CADA CAMINO, CON ENCLAVAMIENTO MECÁNICO QUE IMPIDE",
+    "     SU CIERRE SIMULTÁNEO. Q2 (175 A) AÍSLA LA SALIDA DEL REACTOR. TODOS TERASAKI TEMBREAK E250-SF O EQUIVALENTE APROBADO.",
+    "3.  VERIFICAR LA PROTECCIÓN DEL ALIMENTADOR AGUAS ARRIBA (TRANSFORMADOR) Y EL ESPACIO EN TABLERO PARA Q2 Y Q3.",
+    "4.  MANIOBRAR Q2 SOLO CON Q1 ABIERTO. LA OPERACIÓN EN BYPASS ES TEMPORAL HASTA LA REPARACIÓN DEL REACTOR.",
     "5.  CONEXIONES DE POTENCIA CON TERMINALES DE COMPRESIÓN COMPATIBLES CON LOS BORNES DE CADA EQUIPO, APRIETE SEGÚN FABRICANTE.",
     "6.  ACTUADORES DE ENTRADAS DE TÚNEL NO INCLUIDOS EN ESTE DIAGRAMA.",
 ]
@@ -320,9 +327,9 @@ text(CX + 46, CY + 15, "FECHA", 9, bold=True)
 text(CX + 126, CY + 15, "DESCRIPCIÓN", 9, bold=True)
 line(CX + 40, CY, CX + 40, CY + 44, 0.8)
 line(CX + 120, CY, CX + 120, CY + 44, 0.8)
-text(CX + 6, CY + 37, "A", 10)
-text(CX + 46, CY + 37, "09/12/2026", 10)
-text(CX + 126, CY + 37, "EMISIÓN PARA REVISIÓN", 10)
+text(CX + 6, CY + 37, "B", 10)
+text(CX + 46, CY + 37, "10/12/2026", 10)
+text(CX + 126, CY + 37, "BYPASS CON DOS PRINCIPALES DE 175 A ENCLAVADOS", 10)
 line(CX, CY + 44, CX + CW, CY + 44, 1.4)
 
 def cell(x, y, w, h, lab, val, vsize=11, vbold=False):
@@ -338,11 +345,11 @@ cell(CX, CY + 124, 500, 36, "TÍTULO", "DIAGRAMA UNIFILAR – BYPASS DE REACTOR 
 cell(CX, CY + 160, 155, 26, "DIBUJÓ", "ING. RICARDO MORALES", 10)
 cell(CX + 155, CY + 160, 115, 26, "REVISÓ", "")
 cell(CX + 270, CY + 160, 115, 26, "APROBÓ", "")
-cell(CX + 385, CY + 160, 115, 26, "FECHA", "09/12/2026", 10)
+cell(CX + 385, CY + 160, 115, 26, "FECHA", "10/12/2026", 10)
 cell(CX, CY + 186, 125, 27, "ESCALA", "S/E", 10)
 cell(CX + 125, CY + 186, 125, 27, "HOJA", "1 DE 1", 10)
 cell(CX + 250, CY + 186, 165, 27, "PLANO No.", "PC-P3-E-01", 12, True)
-cell(CX + 415, CY + 186, 85, 27, "REV.", "A", 12, True)
+cell(CX + 415, CY + 186, 85, 27, "REV.", "B", 12, True)
 
 add("</svg>")
 svg = "\n".join(out)
